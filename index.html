@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025年寒假工招聘</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+        }
+        
+        body {
+            background: 
+                linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)),
+                url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: #1d1d1f;
+            line-height: 1.5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            width: 95%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.05),
+                inset 0 1px 1px rgba(255, 255, 255, 0.8);
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 20px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        h3 {
+            font-size: 1.25rem;
+            color: #3498db;
+            margin: 15px 0 10px;
+            font-weight: 600;
+        }
+        
+        p, li {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #34495e;
+            line-height: 1.5;
+        }
+        
+        ul {
+            list-style-type: none;
+            padding-left: 15px;
+        }
+        
+        li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 12px;
+        }
+        
+        li:before {
+            content: "•";
+            color: #3498db;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.4rem;
+        }
+        
+        .highlight {
+            background: rgba(52, 152, 219, 0.08);
+            padding: 12px 15px;
+            border-radius: 12px;
+            margin: 12px 0;
+            border-left: 3px solid #3498db;
+        }
+        
+        .qa-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .qa-item {
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .question {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .question i {
+            margin-right: 8px;
+            color: #3498db;
+        }
+        
+        .answer {
+            padding-left: 28px;
+            color: #34495e;
+            font-size: 0.95rem;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: rgba(52, 152, 219, 0.1);
+            padding: 4px 10px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            margin: 4px 4px 4px 0;
+            color: #3498db;
+            font-weight: 500;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 12px;
+            font-weight: 500;
+        }
+        
+        .contact-item.wechat {
+            background: rgba(46, 204, 113, 0.15);
+            color: #27ae60;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 8px;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .qa-grid, .two-column {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.4rem;
+            }
+            
+            .glass-card {
+                padding: 18px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>2025年寒假工招聘计划</h1>
+            <p class="subtitle">安全可靠 · 待遇优厚 · 锻炼自我 · 拓展视野</p>
+        </header>
+        
+        <div class="glass-card">
+            <h2><i class="fas fa-question-circle"></i> 常见问题解答</h2>
+            
+            <div class="qa-grid">
+                <div class="qa-item">
+                    <div class="question"><i class="fas fa-map-marker-alt"></i> 寒假打工去那个地方？</div>
+                    <div class="answer">长三角地区江苏、上海、杭州为主，珠三角以广东、深圳、珠海为主，本省以郑州及周边为辅。</div>
+                </div>
+                
+                <div class="qa-item">
+                    <div class="question"><i class="fas fa-money-bill-wave"></i> 寒假工月工资是多少？</div>
+                    <div class="answer">每月工资4500-6500元，具体根据工作时间而定。</div>
+                </div>
+                
+                <div class="qa-item">
+                    <div class="question"><i class="fas fa-clock"></i> 每天工作的时间是多少？</div>
+                    <div class="answer">一般8点上班到20点下班，每天实际工作10-11个小时。</div>
+                </div>
+                
+                <div class="qa-item">
+                    <div class="question"><i class="fas fa-suitcase"></i> 去时带什么东西？</div>
+                    <div class="answer">带上身份证、复印件及照片，还有简单生活用品、换洗衣服。</div>
+                </div>
+                
+                <div class="qa-item">
+                    <div class="question"><i class="fas fa-utensils"></i> 吃住情况什么样？</div>
+                    <div class="answer">工作餐免费，部分企业三餐全免，住宿免费，水电费均摊，条件与学校相似。</div>
+                </div>
+                
+                <div class="qa-item">
+                    <div class="question"><i class="fas fa-file-contract"></i> 去了签合同么？</div>
+                    <div class="answer">进厂时签署劳动合同，确保员工利益。</div>
+                </div>
+                
+                <div class="qa-item">
+                    <div class="question"><i class="fas fa-wallet"></i> 工资的发放模式是什么？</div>
+                    <div class="answer">每月5-15号发放上月工资，统一打到个人银行卡。</div>
+                </div>
+                
+                <div class="qa-item">
+                    <div class="question"><i class="fas fa-bus"></i> 怎么去的？怎么来？</div>
+                    <div class="answer">统一包车送到厂区，返程统一接回或自主返回。</div>
+                </div>
+                
+                <div class="qa-item">
+                    <div class="question"><i class="fas fa-calendar-alt"></i> 寒假工工作结束时间？</div>
+                    <div class="answer">从放假开始，做到元宵节左右，不耽误开学。</div>
+                </div>
+                
+                <div class="qa-item">
+                    <div class="question"><i class="fas fa-money-bill"></i> 去的时候都需要承担什么费用？</div>
+                    <div class="answer">仅路费和体检费，其他无任何费用。</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="glass-card">
+            <h2><i class="fas fa-star"></i> 大学生为什么要去做寒假工</h2>
+            
+            <div class="highlight">
+                <h3>1. 为数不多的勤工俭学好机会</h3>
+                <p>寒假外出打工人数多，企业需求有限，寒假勤工俭学是更好的选择。</p>
+            </div>
+            
+            <div class="highlight">
+                <h3>2. 一次历练，一次懂得</h3>
+                <p>提前体会社会的艰辛，知道赚钱的不容易，树立目标，懂得感恩。</p>
+            </div>
+            
+            <div class="highlight">
+                <h3>3. 赚钱旅游两不误</h3>
+                <p>利用周末游览周边著名景区，开阔眼界，体会不一样的生活方式。</p>
+            </div>
+            
+            <div class="highlight">
+                <h3>4. 认识更多志同道合的朋友</h3>
+                <p>结识同甘共苦的朋友，扩展人脉，为以后工作生活带来帮助。</p>
+            </div>
+        </div>
+        
+        <div class="glass-card">
+            <h2><i class="fas fa-file-alt"></i> 寒假工招工简章</h2>
+            
+            <p>我们是一家立足学生市场，以满足学生勤工俭学为己任的综合性服务平台。诚信经营，无负面口碑。</p>
+            
+            <div class="two-column">
+                <div>
+                    <h3>招聘条件：</h3>
+                    <ul>
+                        <li>学历：初中（含）以上学历</li>
+                        <li>年龄：16周岁以上</li>
+                        <li>体检：无法定传染疾病，无色盲色弱</li>
+                        <li>民族：彝族、回族等需提前告知</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3>工作时间</h3>
+                    <ul>
+                        <li>两班制，做六休一</li>
+                        <li>须做满合同期</li>
+                    </ul>
+                    
+                    <h3>薪资福利</h3>
+                    <ul>
+                        <li>基本工资2020-2450元/月或小时制</li>
+                        <li>月综合工资：3800-5000元</li>
+                        <li>住宿：6-8人间，空调热水齐全</li>
+                        <li>用餐：免费工作餐及加班餐</li>
+                        <li>工作：手机电脑零配件，简单安全</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="highlight">
+                <p><span class="badge">备注</span>工作结束后提供实习证明并加盖公章。</p>
+            </div>
+        </div>
+        
+        <div class="footer glass-card">
+            <p>© 2025 大学生寒假工招聘项目. 保留所有权利.</p>
+            <div class="contact-info">
+                <div class="contact-item wechat">
+                    <i class="fab fa-weixin"></i>
+                    <span>微信号: Lzy1008818</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
